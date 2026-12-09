@@ -8,3 +8,10 @@
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Maven build
+target/
+
+# H2 / naplók
+*.mv.db
+*.log

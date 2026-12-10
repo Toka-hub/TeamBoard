@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <title>TaskFlow</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    #hiba { color: #b00020; font-weight: bold; margin: 12px 0; min-height: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    .projekt-elem { cursor: pointer; padding: 4px 8px; }
+    .kivalasztott { background: #e6f0ff; font-weight: bold; }
+    section { margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <h1>TaskFlow</h1>
+  <div id="hiba"></div>
+
+  <section>
+    <h2>Projektek</h2>
+    <input id="ujProjektNev" type="text" placeholder="Új projekt neve" />
+    <button id="projektLetrehozBtn" type="button">Létrehozás</button>
+    <ul id="projektLista"></ul>
+  </section>
+
+  <section>
+    <h2>Felhasználók</h2>
+    <input id="ujFelhasznaloNev" type="text" placeholder="Név" />
+    <input id="ujFelhasznaloEmail" type="email" placeholder="Email" />
+    <button id="felhasznaloLetrehozBtn" type="button">Felhasználó felvétele</button>
+    <button id="tagHozzaadBtn" type="button">Kijelölt felhasználó hozzáadása a projekthez</button>
+    <select id="felhasznaloValaszto"></select>
+  </section>
+
+  <section>
+    <h2>Feladatok <span id="kivalasztottProjektCim">(nincs kiválasztott projekt)</span></h2>
+    <div>
+      <input id="ujFeladatCim" type="text" placeholder="Feladat címe" />
+      <input id="ujFeladatLeiras" type="text" placeholder="Leírás" />
+      <button id="feladatLetrehozBtn" type="button">Új feladat</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Cím</th>
+          <th>Állapot</th>
+          <th>Felelős</th>
+          <th>Műveletek</th>
+        </tr>
+      </thead>
+      <tbody id="feladatLista"></tbody>
+    </table>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

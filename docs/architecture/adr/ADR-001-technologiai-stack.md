@@ -1,6 +1,6 @@
 # ADR-001: Milyen technológiával készüljön a TaskFlow?
 
-**Státusz:** Elfogadva
+**Státusz:** Felülírva (ADR-002)
 **Dátum:** 2026-10-03
 
 ## Kontextus

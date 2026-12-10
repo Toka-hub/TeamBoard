@@ -1,6 +1,6 @@
-# TaskFlow
+# TeamBoard
 
-A TaskFlow egy egyszeru projekt- es feladatkoveto alkalmazas Spring Boot alapon. Lehetoseget ad projektek es felhasznalok letrehozasara, projekt-tagok hozzaadasara, valamint a feladatok allapotanak es felelosnek kezelesehez. REST API-t es bongeszos feluletet is tartalmaz.
+A TeamBoard egy egyszeru projekt- es feladatkoveto alkalmazas Spring Boot alapon. Lehetoseget ad projektek es felhasznalok letrehozasara, projekt-tagok hozzaadasara, valamint a feladatok allapotanak es felelosnek kezelesehez. REST API-t es bongeszos feluletet is tartalmaz.
 
 ## Alkalmazas inditasa
 
@@ -15,7 +15,7 @@ mvn verify
 ## REST API vegpontok
 
 - GET /api/projektek -> projektek listaja
-- POST /api/projektek -> {"nev": "TaskFlow"} -> 201 + az uj projekt
+- POST /api/projektek -> {"nev": "TeamBoard"} -> 201 + az uj projekt
 - GET /api/felhasznalok -> felhasznalok listaja
 - POST /api/felhasznalok -> {"nev": "Anna", "email": "anna@example.com"} -> 201 + az uj felhasznalo
 - POST /api/projektek/{id}/tagok -> {"felhasznaloId": 1} -> a projekt a tagokkal

@@ -12,9 +12,9 @@
     </parent>
 
     <groupId>hu.nye</groupId>
-    <artifactId>taskflow</artifactId>
+    <artifactId>teamboard</artifactId>
     <version>0.1.0</version>
-    <name>TaskFlow</name>
+    <name>TeamBoard</name>
     <description>Egyszerű webes feladatkezelő (RFT beadandó)</description>
 
     <properties>

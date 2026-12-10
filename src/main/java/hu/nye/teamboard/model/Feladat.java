@@ -1,4 +1,4 @@
-package hu.nye.taskflow.model;
+package hu.nye.teamboard.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

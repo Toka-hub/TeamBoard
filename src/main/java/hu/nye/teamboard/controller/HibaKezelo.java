@@ -1,7 +1,7 @@
-package hu.nye.taskflow.controller;
+package hu.nye.teamboard.controller;
 
-import hu.nye.taskflow.controller.ApiDtos.HibaValasz;
-import hu.nye.taskflow.service.NemTalalhatoException;
+import hu.nye.teamboard.controller.ApiDtos.HibaValasz;
+import hu.nye.teamboard.service.NemTalalhatoException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;

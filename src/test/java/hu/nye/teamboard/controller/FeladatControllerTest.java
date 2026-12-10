@@ -1,10 +1,10 @@
-package hu.nye.taskflow.controller;
+package hu.nye.teamboard.controller;
 
-import hu.nye.taskflow.service.NemTalalhatoException;
-import hu.nye.taskflow.model.Allapot;
-import hu.nye.taskflow.model.Feladat;
-import hu.nye.taskflow.model.Projekt;
-import hu.nye.taskflow.service.FeladatService;
+import hu.nye.teamboard.service.NemTalalhatoException;
+import hu.nye.teamboard.model.Allapot;
+import hu.nye.teamboard.model.Feladat;
+import hu.nye.teamboard.model.Projekt;
+import hu.nye.teamboard.service.FeladatService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -30,7 +30,7 @@ class FeladatControllerTest {
 
     @Test
     void projektFeladatai_ok() throws Exception {
-        Feladat f = new Feladat(new Projekt("TaskFlow"), "Login oldal", "Leiras");
+        Feladat f = new Feladat(new Projekt("TeamBoard"), "Login oldal", "Leiras");
         when(feladatService.projektFeladatai(1L)).thenReturn(List.of(f));
 
         mockMvc.perform(get("/api/projektek/1/feladatok"))
@@ -50,7 +50,7 @@ class FeladatControllerTest {
 
     @Test
     void feladatLetrehozasa_201() throws Exception {
-        Feladat f = new Feladat(new Projekt("TaskFlow"), "Login oldal", "Leiras");
+        Feladat f = new Feladat(new Projekt("TeamBoard"), "Login oldal", "Leiras");
         when(feladatService.feladatLetrehozasa(1L, "Login oldal", "Leiras")).thenReturn(f);
 
         mockMvc.perform(post("/api/projektek/1/feladatok")
@@ -74,7 +74,7 @@ class FeladatControllerTest {
 
     @Test
     void allapotModositasa_ok() throws Exception {
-        Feladat f = new Feladat(new Projekt("TaskFlow"), "Login oldal", "Leiras");
+        Feladat f = new Feladat(new Projekt("TeamBoard"), "Login oldal", "Leiras");
         f.setAllapot(Allapot.FOLYAMATBAN);
         when(feladatService.allapotModositasa(1L, Allapot.FOLYAMATBAN)).thenReturn(f);
 
@@ -99,7 +99,7 @@ class FeladatControllerTest {
 
     @Test
     void felelosBeallitasa_ok() throws Exception {
-        Feladat f = new Feladat(new Projekt("TaskFlow"), "Login oldal", "Leiras");
+        Feladat f = new Feladat(new Projekt("TeamBoard"), "Login oldal", "Leiras");
         when(feladatService.felelosBeallitasa(1L, 1L)).thenReturn(f);
 
         mockMvc.perform(put("/api/feladatok/1/felelos")

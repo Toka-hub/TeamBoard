@@ -1,12 +1,12 @@
-package hu.nye.taskflow.service;
+package hu.nye.teamboard.service;
 
 import java.util.List;
 
-import hu.nye.taskflow.model.Allapot;
-import hu.nye.taskflow.model.Feladat;
-import hu.nye.taskflow.model.Felhasznalo;
-import hu.nye.taskflow.model.Projekt;
-import hu.nye.taskflow.repository.FeladatRepository;
+import hu.nye.teamboard.model.Allapot;
+import hu.nye.teamboard.model.Feladat;
+import hu.nye.teamboard.model.Felhasznalo;
+import hu.nye.teamboard.model.Projekt;
+import hu.nye.teamboard.repository.FeladatRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

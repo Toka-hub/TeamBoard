@@ -1,11 +1,11 @@
-# ADR-001: Milyen technológiával készüljön a TaskFlow?
+# ADR-001: Milyen technológiával készüljön a TeamBoard?
 
 **Státusz:** Felülírva (ADR-002)
 **Dátum:** 2026-10-03
 
 ## Kontextus
 
-A TaskFlow egy webes feladatkezelő lesz. El kell döntenünk, milyen nyelvet és eszközöket használunk, hogy mindenki tudjon rajta dolgozni.
+A TeamBoard egy webes feladatkezelő lesz. El kell döntenünk, milyen nyelvet és eszközöket használunk, hogy mindenki tudjon rajta dolgozni.
 
 ## Döntés
 

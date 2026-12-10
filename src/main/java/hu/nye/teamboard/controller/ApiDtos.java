@@ -1,6 +1,6 @@
-package hu.nye.taskflow.controller;
+package hu.nye.teamboard.controller;
 
-import hu.nye.taskflow.model.Allapot;
+import hu.nye.teamboard.model.Allapot;
 
 public class ApiDtos {
     public record UjProjekt(String nev) {}

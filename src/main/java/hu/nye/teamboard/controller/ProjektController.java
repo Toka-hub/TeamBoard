@@ -1,11 +1,11 @@
-package hu.nye.taskflow.controller;
+package hu.nye.teamboard.controller;
 
-import hu.nye.taskflow.controller.ApiDtos.TagHozzaadasKeres;
-import hu.nye.taskflow.controller.ApiDtos.UjFelhasznalo;
-import hu.nye.taskflow.controller.ApiDtos.UjProjekt;
-import hu.nye.taskflow.model.Felhasznalo;
-import hu.nye.taskflow.model.Projekt;
-import hu.nye.taskflow.service.ProjektService;
+import hu.nye.teamboard.controller.ApiDtos.TagHozzaadasKeres;
+import hu.nye.teamboard.controller.ApiDtos.UjFelhasznalo;
+import hu.nye.teamboard.controller.ApiDtos.UjProjekt;
+import hu.nye.teamboard.model.Felhasznalo;
+import hu.nye.teamboard.model.Projekt;
+import hu.nye.teamboard.service.ProjektService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

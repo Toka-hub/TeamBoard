@@ -1,6 +1,6 @@
-# TaskFlow – kezdeti backlog (vázlat)
+# TeamBoard – kezdeti backlog (vázlat)
 
-Első heti, durva lista. A 2. héten pontosítjuk, elfogadási feltételeket és prioritást kapnak.
+Első heti, durva lista.
 
 | Issue | Rövid leírás |
 |-------|--------------|

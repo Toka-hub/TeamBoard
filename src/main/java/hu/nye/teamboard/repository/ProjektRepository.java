@@ -1,6 +1,6 @@
-package hu.nye.taskflow.repository;
+package hu.nye.teamboard.repository;
 
-import hu.nye.taskflow.model.Projekt;
+import hu.nye.teamboard.model.Projekt;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ProjektRepository extends JpaRepository<Projekt, Long> {

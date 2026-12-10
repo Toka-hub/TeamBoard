@@ -1,10 +1,10 @@
-package hu.nye.taskflow.controller;
+package hu.nye.teamboard.controller;
 
-import hu.nye.taskflow.controller.ApiDtos.AllapotModositasKeres;
-import hu.nye.taskflow.controller.ApiDtos.FelelosBeallitasKeres;
-import hu.nye.taskflow.controller.ApiDtos.UjFeladat;
-import hu.nye.taskflow.model.Feladat;
-import hu.nye.taskflow.service.FeladatService;
+import hu.nye.teamboard.controller.ApiDtos.AllapotModositasKeres;
+import hu.nye.teamboard.controller.ApiDtos.FelelosBeallitasKeres;
+import hu.nye.teamboard.controller.ApiDtos.UjFeladat;
+import hu.nye.teamboard.model.Feladat;
+import hu.nye.teamboard.service.FeladatService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

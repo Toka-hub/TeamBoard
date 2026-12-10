@@ -1,6 +1,6 @@
-package hu.nye.taskflow.repository;
+package hu.nye.teamboard.repository;
 
-import hu.nye.taskflow.model.Felhasznalo;
+import hu.nye.teamboard.model.Felhasznalo;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface FelhasznaloRepository extends JpaRepository<Felhasznalo, Long> {

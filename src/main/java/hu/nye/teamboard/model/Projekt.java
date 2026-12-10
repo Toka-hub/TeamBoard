@@ -1,4 +1,4 @@
-package hu.nye.taskflow.model;
+package hu.nye.teamboard.model;
 
 import java.util.HashSet;
 import java.util.Set;

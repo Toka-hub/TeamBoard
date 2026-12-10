@@ -1,4 +1,4 @@
-package hu.nye.taskflow.service;
+package hu.nye.teamboard.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -11,11 +11,11 @@ import static org.mockito.Mockito.when;
 import java.util.List;
 import java.util.Optional;
 
-import hu.nye.taskflow.model.Allapot;
-import hu.nye.taskflow.model.Feladat;
-import hu.nye.taskflow.model.Felhasznalo;
-import hu.nye.taskflow.model.Projekt;
-import hu.nye.taskflow.repository.FeladatRepository;
+import hu.nye.teamboard.model.Allapot;
+import hu.nye.teamboard.model.Feladat;
+import hu.nye.teamboard.model.Felhasznalo;
+import hu.nye.teamboard.model.Projekt;
+import hu.nye.teamboard.repository.FeladatRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -40,7 +40,7 @@ class FeladatServiceTest {
 
     @BeforeEach
     void setUp() {
-        projekt = new Projekt("TaskFlow");
+        projekt = new Projekt("TeamBoard");
         feladat = new Feladat(projekt, "Login oldal", "");
     }
 

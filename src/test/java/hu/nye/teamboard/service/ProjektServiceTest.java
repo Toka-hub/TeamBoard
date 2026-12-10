@@ -1,4 +1,4 @@
-package hu.nye.taskflow.service;
+package hu.nye.teamboard.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -11,10 +11,10 @@ import static org.mockito.Mockito.when;
 import java.util.List;
 import java.util.Optional;
 
-import hu.nye.taskflow.model.Felhasznalo;
-import hu.nye.taskflow.model.Projekt;
-import hu.nye.taskflow.repository.FelhasznaloRepository;
-import hu.nye.taskflow.repository.ProjektRepository;
+import hu.nye.teamboard.model.Felhasznalo;
+import hu.nye.teamboard.model.Projekt;
+import hu.nye.teamboard.repository.FelhasznaloRepository;
+import hu.nye.teamboard.repository.ProjektRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -36,7 +36,7 @@ class ProjektServiceTest {
     @Test
     void projektLetrehozasaLevagjaASzokozoket() {
         when(projektek.save(any())).thenAnswer(hivas -> hivas.getArgument(0));
-        assertEquals("TaskFlow", service.projektLetrehozasa("  TaskFlow ").getNev());
+        assertEquals("TeamBoard", service.projektLetrehozasa("  TeamBoard ").getNev());
     }
 
     @Test
@@ -63,7 +63,7 @@ class ProjektServiceTest {
 
     @Test
     void tagHozzaadasa() {
-        Projekt projekt = new Projekt("TaskFlow");
+        Projekt projekt = new Projekt("TeamBoard");
         Felhasznalo tag = new Felhasznalo("Bálint", "balint@example.com");
         when(projektek.findById(1L)).thenReturn(Optional.of(projekt));
         when(felhasznalok.findById(2L)).thenReturn(Optional.of(tag));

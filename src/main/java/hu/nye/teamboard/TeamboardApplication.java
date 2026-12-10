@@ -1,12 +1,12 @@
-package hu.nye.taskflow;
+package hu.nye.teamboard;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class TaskflowApplication {
+public class TeamboardApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(TaskflowApplication.class, args);
+        SpringApplication.run(TeamboardApplication.class, args);
     }
 }

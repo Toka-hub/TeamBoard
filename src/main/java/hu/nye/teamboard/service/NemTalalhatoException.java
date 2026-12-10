@@ -1,4 +1,4 @@
-package hu.nye.taskflow.service;
+package hu.nye.teamboard.service;
 
 /**
  * Nem létező projekt, felhasználó vagy feladat. A controller ebből 404-es választ ad.

@@ -1,9 +1,9 @@
-package hu.nye.taskflow.controller;
+package hu.nye.teamboard.controller;
 
-import hu.nye.taskflow.service.NemTalalhatoException;
-import hu.nye.taskflow.model.Felhasznalo;
-import hu.nye.taskflow.model.Projekt;
-import hu.nye.taskflow.service.ProjektService;
+import hu.nye.teamboard.service.NemTalalhatoException;
+import hu.nye.teamboard.model.Felhasznalo;
+import hu.nye.teamboard.model.Projekt;
+import hu.nye.teamboard.service.ProjektService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -30,24 +30,24 @@ class ProjektControllerTest {
 
     @Test
     void projektekListaja_ok() throws Exception {
-        Projekt p = new Projekt("TaskFlow");
+        Projekt p = new Projekt("TeamBoard");
         when(projektService.projektekListaja()).thenReturn(List.of(p));
 
         mockMvc.perform(get("/api/projektek"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].nev").value("TaskFlow"));
+                .andExpect(jsonPath("$[0].nev").value("TeamBoard"));
     }
 
     @Test
     void projektLetrehozasa_201() throws Exception {
-        Projekt p = new Projekt("TaskFlow");
-        when(projektService.projektLetrehozasa("TaskFlow")).thenReturn(p);
+        Projekt p = new Projekt("TeamBoard");
+        when(projektService.projektLetrehozasa("TeamBoard")).thenReturn(p);
 
         mockMvc.perform(post("/api/projektek")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"nev\": \"TaskFlow\"}"))
+                        .content("{\"nev\": \"TeamBoard\"}"))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.nev").value("TaskFlow"));
+                .andExpect(jsonPath("$.nev").value("TeamBoard"));
     }
 
     @Test
@@ -98,14 +98,14 @@ class ProjektControllerTest {
 
     @Test
     void tagHozzaadasa_ok() throws Exception {
-        Projekt p = new Projekt("TaskFlow");
+        Projekt p = new Projekt("TeamBoard");
         when(projektService.tagHozzaadasa(1L, 2L)).thenReturn(p);
 
         mockMvc.perform(post("/api/projektek/1/tagok")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"felhasznaloId\": 2}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.nev").value("TaskFlow"));
+                .andExpect(jsonPath("$.nev").value("TeamBoard"));
     }
 
     @Test

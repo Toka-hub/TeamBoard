@@ -1,8 +1,9 @@
 package hu.nye.taskflow.controller;
 
-import hu.nye.taskflow.exception.NemTalalhatoException;
+import hu.nye.taskflow.service.NemTalalhatoException;
 import hu.nye.taskflow.model.Allapot;
 import hu.nye.taskflow.model.Feladat;
+import hu.nye.taskflow.model.Projekt;
 import hu.nye.taskflow.service.FeladatService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,9 +30,7 @@ class FeladatControllerTest {
 
     @Test
     void projektFeladatai_ok() throws Exception {
-        Feladat f = new Feladat();
-        f.setId(1L);
-        f.setCim("Login oldal");
+        Feladat f = new Feladat(new Projekt("TaskFlow"), "Login oldal", "Leiras");
         when(feladatService.projektFeladatai(1L)).thenReturn(List.of(f));
 
         mockMvc.perform(get("/api/projektek/1/feladatok"))
@@ -51,10 +50,7 @@ class FeladatControllerTest {
 
     @Test
     void feladatLetrehozasa_201() throws Exception {
-        Feladat f = new Feladat();
-        f.setId(1L);
-        f.setCim("Login oldal");
-        f.setLeiras("Leiras");
+        Feladat f = new Feladat(new Projekt("TaskFlow"), "Login oldal", "Leiras");
         when(feladatService.feladatLetrehozasa(1L, "Login oldal", "Leiras")).thenReturn(f);
 
         mockMvc.perform(post("/api/projektek/1/feladatok")
@@ -78,8 +74,7 @@ class FeladatControllerTest {
 
     @Test
     void allapotModositasa_ok() throws Exception {
-        Feladat f = new Feladat();
-        f.setId(1L);
+        Feladat f = new Feladat(new Projekt("TaskFlow"), "Login oldal", "Leiras");
         f.setAllapot(Allapot.FOLYAMATBAN);
         when(feladatService.allapotModositasa(1L, Allapot.FOLYAMATBAN)).thenReturn(f);
 
@@ -104,15 +99,14 @@ class FeladatControllerTest {
 
     @Test
     void felelosBeallitasa_ok() throws Exception {
-        Feladat f = new Feladat();
-        f.setId(1L);
+        Feladat f = new Feladat(new Projekt("TaskFlow"), "Login oldal", "Leiras");
         when(feladatService.felelosBeallitasa(1L, 1L)).thenReturn(f);
 
         mockMvc.perform(put("/api/feladatok/1/felelos")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"felhasznaloId\": 1}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(1));
+                .andExpect(jsonPath("$.cim").value("Login oldal"));
     }
 
     @Test

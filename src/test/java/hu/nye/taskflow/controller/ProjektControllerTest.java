@@ -1,6 +1,6 @@
 package hu.nye.taskflow.controller;
 
-import hu.nye.taskflow.exception.NemTalalhatoException;
+import hu.nye.taskflow.service.NemTalalhatoException;
 import hu.nye.taskflow.model.Felhasznalo;
 import hu.nye.taskflow.model.Projekt;
 import hu.nye.taskflow.service.ProjektService;
@@ -30,9 +30,7 @@ class ProjektControllerTest {
 
     @Test
     void projektekListaja_ok() throws Exception {
-        Projekt p = new Projekt();
-        p.setId(1L);
-        p.setNev("TaskFlow");
+        Projekt p = new Projekt("TaskFlow");
         when(projektService.projektekListaja()).thenReturn(List.of(p));
 
         mockMvc.perform(get("/api/projektek"))
@@ -42,9 +40,7 @@ class ProjektControllerTest {
 
     @Test
     void projektLetrehozasa_201() throws Exception {
-        Projekt p = new Projekt();
-        p.setId(1L);
-        p.setNev("TaskFlow");
+        Projekt p = new Projekt("TaskFlow");
         when(projektService.projektLetrehozasa("TaskFlow")).thenReturn(p);
 
         mockMvc.perform(post("/api/projektek")
@@ -68,10 +64,7 @@ class ProjektControllerTest {
 
     @Test
     void felhasznalokListaja_ok() throws Exception {
-        Felhasznalo f = new Felhasznalo();
-        f.setId(1L);
-        f.setNev("Anna");
-        f.setEmail("anna@example.com");
+        Felhasznalo f = new Felhasznalo("Anna", "anna@example.com");
         when(projektService.felhasznalokListaja()).thenReturn(List.of(f));
 
         mockMvc.perform(get("/api/felhasznalok"))
@@ -81,10 +74,7 @@ class ProjektControllerTest {
 
     @Test
     void felhasznaloLetrehozasa_201() throws Exception {
-        Felhasznalo f = new Felhasznalo();
-        f.setId(1L);
-        f.setNev("Anna");
-        f.setEmail("anna@example.com");
+        Felhasznalo f = new Felhasznalo("Anna", "anna@example.com");
         when(projektService.felhasznaloLetrehozasa("Anna", "anna@example.com")).thenReturn(f);
 
         mockMvc.perform(post("/api/felhasznalok")
@@ -108,16 +98,14 @@ class ProjektControllerTest {
 
     @Test
     void tagHozzaadasa_ok() throws Exception {
-        Projekt p = new Projekt();
-        p.setId(1L);
-        p.setNev("TaskFlow");
+        Projekt p = new Projekt("TaskFlow");
         when(projektService.tagHozzaadasa(1L, 2L)).thenReturn(p);
 
         mockMvc.perform(post("/api/projektek/1/tagok")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"felhasznaloId\": 2}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id").value(1));
+                .andExpect(jsonPath("$.nev").value("TaskFlow"));
     }
 
     @Test
